@@ -31,3 +31,21 @@ def login(username: str, password: str):
         if user[1] == username and user[2] == hashedPassword:
             return user
     return None
+
+def viewProfile(username: str):
+    users = readUsers()
+    for user in users:
+        if user[1] == username:
+            return f"Profile ID {user[0]} - {user[1]}"
+    return None
+
+def change_password(username: str, new_password: str):
+    users = readUsers()
+    for user in users:
+        if user[1] == username:
+            user[2] = hashPassword(new_password)
+            with open(FILENAME, "w") as file:
+                for item in users:
+                    file.write(";".join(item) + "\n")
+            return True
+    return False
