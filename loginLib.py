@@ -1,0 +1,33 @@
+import hashlib
+
+FILENAME = "credentials.txt"
+
+def hashPassword(password: str) -> str:
+    return hashlib.md5(password.encode()).hexdigest()
+
+def readUsers() -> list:
+    users = []
+    try:
+        with open(FILENAME, "r") as file:
+            for line in file:
+                if line.strip():
+                    users.append(line.strip().split(";"))
+    except FileNotFoundError:
+        pass
+    return users
+
+def register(username: str, password: str) -> None:
+    users = readUsers()
+    userID = len(users)
+    hashedPassword = hashPassword(password)
+    with open(FILENAME, "a") as file:
+        file.write(f"{userID};{username};{hashedPassword}\n")
+    return None
+
+def login(username: str, password: str):
+    users = readUsers()
+    hashedPassword = hashPassword(password)
+    for user in users:
+        if user[1] == username and user[2] == hashedPassword:
+            return user
+    return None
