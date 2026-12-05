@@ -1,36 +1,4 @@
-import hashlib
-
-FILENAME = "credentials.txt"
-
-def hashPassword(password: str) -> str:
-    return hashlib.md5(password.encode()).hexdigest()
-
-def readUsers() -> list:
-    users = []
-    try:
-        with open(FILENAME, "r") as file:
-            for line in file:
-                if line.strip():
-                    users.append(line.strip().split(";"))
-    except FileNotFoundError:
-        pass
-    return users
-
-def register(username: str, password: str) -> None:
-    users = readUsers()
-    userID = len(users)
-    hashedPassword = hashPassword(password)
-    with open(FILENAME, "a") as file:
-        file.write(f"{userID};{username};{hashedPassword}\n")
-    return None
-
-def login(username: str, password: str):
-    users = readUsers()
-    hashedPassword = hashPassword(password)
-    for user in users:
-        if user[1] == username and user[2] == hashedPassword:
-            return user
-    return None
+import loginLib
 
 def showOptions() -> None:
     print("Options:")
@@ -67,7 +35,7 @@ def main() -> None:
         if choice == "1":
             username = input("Insert username: ")
             password = input("Insert password: ")
-            user = login(username, password)
+            user = loginLib.login(username, password)
             if user is not None:
                 print("Authentication successful!")
                 print()
@@ -78,7 +46,7 @@ def main() -> None:
         elif choice == "2":
             username = input("Insert username: ")
             password = input("Insert password: ")
-            register(username, password)
+            loginLib.register(username, password)
             print("User registration completed!")
         elif choice == "0":
             print("Exiting program.")
@@ -90,4 +58,5 @@ def main() -> None:
     print("Program ending.")
     return None
 
-main()
+if __name__ == "__main__":
+    main()
