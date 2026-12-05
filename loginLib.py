@@ -36,7 +36,7 @@ def viewProfile(username: str):
     users = readUsers()
     for user in users:
         if user[1] == username:
-            return f"Profile ID {user[0]} - {user[1]}"
+            return user
     return None
 
 def change_password(username: str, new_password: str):
