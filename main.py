@@ -15,9 +15,11 @@ def userMenu(user: list) -> None:
         print("0 - Logout")
         choice = input("Your choice: ")
         if choice == "1":
-            print(f"Profile ID {user[0]} - {user[1]}")
+            print(loginLib.viewProfile(user[1]))
         elif choice == "2":
-            print("Not implemented.")
+            password = input("Insert new password: ")
+            if loginLib.change_password(user[1], password):
+                print("Password changed successfully!")
         elif choice == "0":
             print("Logging out...")
             print()
